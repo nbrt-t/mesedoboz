@@ -12,12 +12,14 @@ Első tartalom: **Rumini** (Berg Judit) 10 része a [Nemzeti Archívumból](http
   `https://raw.githubusercontent.com/nbrt-t/mesedoboz/main/catalog.json` fájlt, és eltárolja.
   Ha nincs net, a legutóbbi (vagy a beépített) listát használja.
   **Új tartalomhoz nem kell új build**: elég a `catalog.json`-t szerkeszteni és pusholni.
-- **Lejátszás:** a Nemzeti Archívum hangjai FairPlay DRM-mel védett HLS streamek (`SAMPLE-AES`,
-  KeyOS licencszerver), ezért saját natív lejátszó helyett a hivatalos **beágyazott lejátszót**
-  (`/radio/embed?id=…`) futtatjuk egy lezárt WebView-ban:
-  - a fő keret csak az adott epizód embed-oldalát töltheti be, minden link és felugró ablak le van tiltva;
-  - beágyazott részkeretek csak engedélyezett hosztokról jöhetnek (`allowedHosts`);
-  - egy rész végén automatikusan indul a következő, és az app megjegyzi, hol tartott a gyerek.
+- **Lejátszás:** a Nemzeti Archívum hangjai FairPlay DRM-mel védett HLS streamek. Az app ezeket
+  **natív lejátszóval** (AVPlayer + AVContentKeySession, `modules/nava-player`) játssza le, a hivatalos
+  lejátszóval azonos licenckéréssel (`/keyosproxy`). Azért natív, mert a Képernyőidő állásidőben a
+  WebView-ban megnyitott weboldalakat engedélyezett appon belül is letiltja (homokóra), a natív
+  lejátszást viszont nem. A beágyazott webes lejátszó tartaléknak megmaradt (és ezt használja az Expo Go).
+  - a webes lejátszónál minden link és felugró ablak tiltva, csak engedélyezett hosztok töltődhetnek be;
+  - egy rész végén automatikusan indul a következő, és az app megjegyzi, hol tartott a gyerek;
+  - zárolási képernyő / Vezérlőközpont: borító, lejátszás/szünet, következő/előző.
 - **Háttérlejátszás:** az `audio` háttérmód be van kapcsolva (lezárt képernyővel is szólhat).
 
 ## catalog.json
@@ -94,7 +96,7 @@ Szülő telefonján (Családi megosztás) vagy a gyerek telefonján: **Beállít
 Mindig engedélyezett** → `+` Mesedoboz. Sideloadolt appok is megjelennek a listában.
 
 Figyelem:
-- Ha a **Tartalom és adatvédelem → Webes tartalom** „Csak engedélyezett weboldalak” módban van,
+- A natív lejátszót a webes szűrés nem érinti. A webes (tartalék) lejátszónál: ha a **Tartalom és adatvédelem → Webes tartalom** „Csak engedélyezett weboldalak” módban van,
   az a WebView-t is érinti. Ilyenkor engedélyezd: `nemzetiarchivum.hu`, `nava.hu`, `keyos.com`
   (videókhoz: `youtube-nocookie.com`, `youtube.com`, `googlevideo.com`, `ytimg.com`).
 - Frissítéskor (új build telepítése) a kivétel megmarad; törlés + újratelepítés után újra fel kell venni.
