@@ -64,9 +64,11 @@ Helyi fejlesztés: `npm install`, `npx tsc --noEmit`; iOS-re futtatni csak Macen
 
 ## Telepítés a telefonokra (SideStore, ingyenes Apple ID)
 
-1. Telepítsd a **SideStore**-t minden telefonra (egyszer kell számítógép: iloader / SideStore
-   telepítési útmutató, pairing file + LocalDevVPN/StosVPN). Gyerek telefonnál a saját vagy egy külön
-   családi Apple ID is használható; gyerek (13 év alatti) Apple ID-vel általában nem megy.
+1. Telepítsd a **SideStore**-t minden telefonra a hivatalos útmutató szerint
+   (https://docs.sidestore.io/docs/installation/prerequisites): App Store-ból **LocalDevVPN**, a gépen
+   **iloader** (Windows: + iTunes, Linux: + `usbmuxd`), USB-kábel, Wi-Fi. A pairing file-t az iloader
+   teszi fel. Az aláíró Apple ID-nek nem kell egyeznie a telefonon bejelentkezett fiókkal, így a gyerekek
+   telefonjára is a szülő Apple ID-jével telepíthető.
 2. SideStore → **Sources** → `+` →
    `https://github.com/nbrt-t/mesedoboz/releases/latest/download/source.json`
    (vagy SideStore → My Apps → `+` → a Release-ből letöltött `Mesedoboz.ipa`).
@@ -77,7 +79,7 @@ egynek számít), hetente legfeljebb 10 App ID, és az aláírás **7 napig** é
 
 ### Automatikus 7 napos megújítás
 
-- SideStore → Settings → **Background Refresh** bekapcsolva, és a LocalDevVPN/StosVPN maradjon beállítva.
+- A SideStore magától is frissít a háttérben, ha a LocalDevVPN be van kapcsolva és van Wi-Fi.
 - Ajánlott **Shortcuts automatizálás** (Parancsok → Automatizálás → pl. „Naponta 3:00” vagy
   „Töltőre kerül”), „Futtatás azonnal”, kérdezés nélkül: *VPN bekapcsolása → SideStore „Refresh All”
   → (opcionálisan) VPN kikapcsolása*.
