@@ -4,6 +4,7 @@ import { Image } from 'expo-image';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 import { Collection, Item, hostAllowed, needsNetwork, playTarget } from './catalog';
+import { NativeAudio, nativeAudioAvailable } from './NativeAudio';
 
 // Runs inside the embedded page (top frame). Reports media events to the app
 // and neutralises every link / popup so the child cannot browse away.
@@ -110,7 +111,13 @@ export function Player({ collection, item, onBack, onPrev, onNext, onEnded, offl
   endedRef.current = onEnded;
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [forceWeb, setForceWeb] = useState(false);
   const needsNet = needsNetwork(item);
+  // Native AVPlayer for Nemzeti Archívum: not a web view, so Screen Time treats it
+  // as part of the allowed app. The embedded web player stays as a fallback
+  // (and is what Expo Go uses, where the native module does not exist).
+  const useNative = item.type === 'nava-radio' && nativeAudioAvailable && !forceWeb;
+  useEffect(() => setForceWeb(false), [item.id]);
 
   // New item, or the connection came back: try loading again.
   useEffect(() => setLoadError(false), [item.id, offline]);
@@ -157,6 +164,15 @@ export function Player({ collection, item, onBack, onPrev, onNext, onEnded, offl
             emoji="📡"
             title="Most nincs internet"
             text="Ezt a mesét csak internettel lehet hallgatni. Kapcsold be a Wi-Fit, és magától elindul!"
+          />
+        ) : useNative ? (
+          <NativeAudio
+            collection={collection}
+            item={item}
+            onEnded={onEnded}
+            onNext={onNext}
+            onPrev={onPrev}
+            onFallback={() => setForceWeb(true)}
           />
         ) : loadError ? (
           <Notice emoji="😕" title="Nem sikerült betölteni" text="Lehet, hogy gyenge a net." onRetry={retry} />
@@ -230,7 +246,7 @@ const styles = StyleSheet.create({
   cover: { height: '38%', aspectRatio: 0.72, alignSelf: 'center', borderRadius: 18 },
   title: { color: '#fff', fontSize: 30, fontWeight: '900', textAlign: 'center' },
   webWrap: { borderRadius: 20, overflow: 'hidden', backgroundColor: '#000' },
-  webAudio: { height: 190 },
+  webAudio: { height: 200 },
   webVideo: { width: '100%', aspectRatio: 16 / 9 },
   web: { flex: 1, backgroundColor: '#000' },
   notice: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 14, gap: 6, backgroundColor: '#2D2A5A' },
