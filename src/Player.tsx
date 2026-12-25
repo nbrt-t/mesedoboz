@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, padding: 16, gap: 14 },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   collTitle: { flex: 1, color: '#fff', fontSize: 22, fontWeight: '800' },
-  cover: { width: '70%', aspectRatio: 1, alignSelf: 'center', borderRadius: 28 },
+  cover: { height: '38%', aspectRatio: 0.72, alignSelf: 'center', borderRadius: 18 },
   title: { color: '#fff', fontSize: 30, fontWeight: '900', textAlign: 'center' },
   webWrap: { borderRadius: 20, overflow: 'hidden', backgroundColor: '#000' },
   webAudio: { height: 190 },

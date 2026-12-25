@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   gridRow: { gap: 14 },
   tile: { flex: 1, maxWidth: '50%', borderRadius: 24, padding: 10, gap: 6 },
   tilePressed: { transform: [{ scale: 0.97 }] },
-  tileImg: { width: '100%', aspectRatio: 1, borderRadius: 18 },
+  tileImg: { width: '100%', aspectRatio: 0.72, borderRadius: 14 },
   tilePlaceholder: { backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
   tileEmoji: { fontSize: 64 },
   tileTitle: { color: '#fff', fontSize: 22, fontWeight: '900' },

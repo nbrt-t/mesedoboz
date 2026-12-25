@@ -1,12 +1,12 @@
 {
-  "version": 2,
+  "version": 3,
   "collections": [
     {
       "id": "rumini",
       "title": "Rumini",
       "subtitle": "Berg Judit – rádiójáték",
       "color": "#2E86DE",
-      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-979107",
+      "cover": "https://www.pagony.hu/resources/images/5k/pg/7m/rumini_szines.webp",
       "items": [
         { "id": "rumini-01", "title": "1. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-cFJsZC85eWtXbThUQ2wvNVcrNHRsdz09" },
         { "id": "rumini-02", "title": "2. rész", "duration": "24 perc", "type": "nava-radio", "naId": "RADIO-R2FyMmNhMmRUeDhsdGt2ZTNnMlZ5UT09" },
@@ -25,7 +25,7 @@
       "title": "Rumini Zúzmaragyarmaton",
       "subtitle": "Berg Judit – rádiójáték",
       "color": "#16A085",
-      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-979006",
+      "cover": "https://www.pagony.hu/resources/images/vj/17/2y/13691.webp",
       "items": [
         { "id": "rumini-zuzmaragyarmat-01", "title": "1. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-cnBRZS9rZ2VhWVlCNGdpbEpaL3N3dz09" },
         { "id": "rumini-zuzmaragyarmat-02", "title": "2. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-cEtSZVdYMDE5eERMcWROQlNqM3J1Zz09" },
@@ -44,7 +44,7 @@
       "title": "Rumini és a négy jogar",
       "subtitle": "Berg Judit – rádiójáték",
       "color": "#8E44AD",
-      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-979055",
+      "cover": "https://www.pagony.hu/resources/images/0o/zj/24/15941.webp",
       "items": [
         { "id": "rumini-negy-jogar-01", "title": "1. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-ajMweEdQTTZFRnRNY09WZ1Z0azJVdz09" },
         { "id": "rumini-negy-jogar-02", "title": "2. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-b1BsWi9ZWHJKSzdHWUhiUUtyakVrZz09" },
@@ -63,7 +63,7 @@
       "title": "Rumini Datolyaparton",
       "subtitle": "Berg Judit – rádiójáték",
       "color": "#E67E22",
-      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-1068170",
+      "cover": "https://www.pagony.hu/resources/images/6s/b5/4p/rumini_datolyaparton_borito_1000px.webp",
       "items": [
         { "id": "rumini-datolyapart-01", "title": "1. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-bG14WmQxcWFVenk1S0d3OWl3Sm9FUT09" },
         { "id": "rumini-datolyapart-02", "title": "2. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-ZE9ITnlleXVBMzVlR2tLb3dJU0p3UT09" },
