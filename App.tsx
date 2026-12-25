@@ -76,7 +76,7 @@ export default function App() {
     const color = col.color ?? '#6C5CE7';
     const lastId = progress.last[col.id];
     body = (
-      <View style={[styles.flex, { backgroundColor: color }]}>
+      <View key={`collection-${col.id}`} style={[styles.flex, { backgroundColor: color }]}>
         <View style={styles.header}>
           <Pressable onPress={() => setScreen({ name: 'home' })} style={styles.backBtn}>
             <Text style={styles.backText}>‹ Vissza</Text>
@@ -86,6 +86,7 @@ export default function App() {
           </Text>
         </View>
         <FlatList
+          key={`items-${col.id}`}
           data={col.items}
           keyExtractor={(i) => i.id}
           contentContainerStyle={styles.listPad}
@@ -110,9 +111,10 @@ export default function App() {
     );
   } else if (screen.name === 'home') {
     body = (
-      <View style={[styles.flex, styles.home]}>
+      <View key="home" style={[styles.flex, styles.home]}>
         <Text style={styles.appTitle}>Mesedoboz</Text>
         <FlatList
+          key="collections"
           data={catalog.collections}
           keyExtractor={(c) => c.id}
           numColumns={2}
