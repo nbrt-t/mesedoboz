@@ -19,6 +19,74 @@
         { "id": "rumini-09", "title": "9. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-K1FWdTdDV2xDZEF5TFAwL1NZaTdyUT09" },
         { "id": "rumini-10", "title": "10. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-TGtvVVpwekVzWXNXSFR2TVNSZlhrZz09" }
       ]
+    },
+    {
+      "id": "rumini-zuzmaragyarmat",
+      "title": "Rumini Zúzmaragyarmaton",
+      "subtitle": "Berg Judit – rádiójáték",
+      "color": "#16A085",
+      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-979006",
+      "items": [
+        { "id": "rumini-zuzmaragyarmat-01", "title": "1. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-cnBRZS9rZ2VhWVlCNGdpbEpaL3N3dz09" },
+        { "id": "rumini-zuzmaragyarmat-02", "title": "2. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-cEtSZVdYMDE5eERMcWROQlNqM3J1Zz09" },
+        { "id": "rumini-zuzmaragyarmat-03", "title": "3. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-bWNLVlVhRWVrcmxtTHB6elBONnRVdz09" },
+        { "id": "rumini-zuzmaragyarmat-04", "title": "4. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-MC9NTGt5RGVzUkZtSkYxNTltZmpIQT09" },
+        { "id": "rumini-zuzmaragyarmat-05", "title": "5. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-bFJiZmIrUVJOcHBXV3V5d0poSUZnUT09" },
+        { "id": "rumini-zuzmaragyarmat-06", "title": "6. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-V2xHOVpoUlRHdWRJdWNTS1JZS0xCQT09" },
+        { "id": "rumini-zuzmaragyarmat-07", "title": "7. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-S0d5bVJlMnJQRlMxT1lNRkt6eFhCUT09" },
+        { "id": "rumini-zuzmaragyarmat-08", "title": "8. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-TVVLQlNIR0ZxTmwwK09BZWdoaWNGUT09" },
+        { "id": "rumini-zuzmaragyarmat-09", "title": "9. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-MW1VMjZ0Y3RhRytwUTJHUXI3YnRoUT09" },
+        { "id": "rumini-zuzmaragyarmat-10", "title": "10. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-bENMUm81Y2luRjBGNktibmRzV21MQT09" }
+      ]
+    },
+    {
+      "id": "rumini-negy-jogar",
+      "title": "Rumini és a négy jogar",
+      "subtitle": "Berg Judit – rádiójáték",
+      "color": "#8E44AD",
+      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-979055",
+      "items": [
+        { "id": "rumini-negy-jogar-01", "title": "1. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-ajMweEdQTTZFRnRNY09WZ1Z0azJVdz09" },
+        { "id": "rumini-negy-jogar-02", "title": "2. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-b1BsWi9ZWHJKSzdHWUhiUUtyakVrZz09" },
+        { "id": "rumini-negy-jogar-03", "title": "3. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-YmNLWWdkMkt3T0lZOVIvTHJPVjdLZz09" },
+        { "id": "rumini-negy-jogar-04", "title": "4. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-NnJkaWw5dVVBbUFnSGhrMnI5c1Z6QT09" },
+        { "id": "rumini-negy-jogar-05", "title": "5. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-eHBreVYxUklWam52M2FrSzhEbFh3UT09" },
+        { "id": "rumini-negy-jogar-06", "title": "6. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-WWpCUjZ6ZjY4c2FyMnUyVlIvMk5pQT09" },
+        { "id": "rumini-negy-jogar-07", "title": "7. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-VDRNVDR5NG1JenNJd3pDUkNPd0NSdz09" },
+        { "id": "rumini-negy-jogar-08", "title": "8. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-SXFQQkdtRzk0akpvN3VnVXROZ09Mdz09" },
+        { "id": "rumini-negy-jogar-09", "title": "9. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-NDNGZEtEcFhVbU1tdjZ6Wk5kZEIwQT09" },
+        { "id": "rumini-negy-jogar-10", "title": "10. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-aFpwNnNBc1FJeExBMG82Vkt1Qk9OQT09" }
+      ]
+    },
+    {
+      "id": "rumini-datolyapart",
+      "title": "Rumini Datolyaparton",
+      "subtitle": "Berg Judit – rádiójáték",
+      "color": "#E67E22",
+      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-1068170",
+      "items": [
+        { "id": "rumini-datolyapart-01", "title": "1. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-bG14WmQxcWFVenk1S0d3OWl3Sm9FUT09" },
+        { "id": "rumini-datolyapart-02", "title": "2. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-ZE9ITnlleXVBMzVlR2tLb3dJU0p3UT09" },
+        { "id": "rumini-datolyapart-03", "title": "3. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-RjVPS3Z6eDhRRFZqaWhWRnoyMjUwUT09" },
+        { "id": "rumini-datolyapart-04", "title": "4. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-VzF1bDFSVlQrVGxUcW04WCtaWmZEdz09" },
+        { "id": "rumini-datolyapart-05", "title": "5. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-dFNXdVhVTlVWUUZQeWV4dWVXcUpOZz09" },
+        { "id": "rumini-datolyapart-06", "title": "6. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-REw1QnFncUZYWFJXTDFycytEV1l0Zz09" },
+        { "id": "rumini-datolyapart-07", "title": "7. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-RmswbDhweEUyVkkrUE03dWl6bjZLUT09" },
+        { "id": "rumini-datolyapart-08", "title": "8. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-aUJWZjg2Rnljd1B5NHQwVFE5VkhRZz09" },
+        { "id": "rumini-datolyapart-09", "title": "9. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-N3FDdXI0YnpJRjZyYlpkS2FUMTd1QT09" },
+        { "id": "rumini-datolyapart-10", "title": "10. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-SWNpeEJzakRLU2o3VzhYMFJSRmZ0dz09" },
+        { "id": "rumini-datolyapart-11", "title": "11. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-SGhNOUVOOFgrUFRseGpWOHY1VWg1Zz09" },
+        { "id": "rumini-datolyapart-12", "title": "12. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-VEViT2IwSTJtb1RkdmREK21XQTJsZz09" },
+        { "id": "rumini-datolyapart-13", "title": "13. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-cU1COFZSMGIxLy85RHJGSVRWMFpIQT09" },
+        { "id": "rumini-datolyapart-14", "title": "14. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-NEdEcW9IdnpEK1g5OU5QVUpEVURNZz09" },
+        { "id": "rumini-datolyapart-15", "title": "15. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-bVN2WkkwZzZTaEhOZWZSWHlVM3hBdz09" },
+        { "id": "rumini-datolyapart-16", "title": "16. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-bFhRVEtnZzAwWGZrT0VkRXF1enE4UT09" },
+        { "id": "rumini-datolyapart-17", "title": "17. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-cnU2M2krdXpvQ0JWa09pdklNNmZqQT09" },
+        { "id": "rumini-datolyapart-18", "title": "18. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-YTB3WW9OTUV2T3NnTFUvL2ZNSzZHQT09" },
+        { "id": "rumini-datolyapart-19", "title": "19. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-bm4vV1dZTWNtdXdtQUp2TjA3MTFTUT09" },
+        { "id": "rumini-datolyapart-20", "title": "20. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-NVd3TGRsVGpSbHZURzNZRm5kMGV0QT09" },
+        { "id": "rumini-datolyapart-21", "title": "21. rész", "duration": "14 perc", "type": "nava-radio", "naId": "RADIO-ZDBXMUpPVCtzdXBIOUxnWXdod29zUT09" }
+      ]
     }
   ]
 }

@@ -9,13 +9,50 @@ import { Collection, Item, hostAllowed, playTarget } from './catalog';
 // and neutralises every link / popup so the child cannot browse away.
 const INJECT = `
 (function () {
-  function post(type) {
-    try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: type })); } catch (e) {}
+  function send(o) {
+    try { window.ReactNativeWebView.postMessage(JSON.stringify(o)); } catch (e) {}
   }
+  function post(type) { send({ type: type }); }
+  function log() {
+    var a = [];
+    for (var i = 0; i < arguments.length; i++) {
+      var v = arguments[i];
+      try { a.push(typeof v === 'string' ? v : (v && v.message) ? v.message : JSON.stringify(v)); } catch (e) { a.push(String(v)); }
+    }
+    send({ type: 'log', msg: a.join(' ').slice(0, 800) });
+  }
+  // Diagnostics: forward console + errors + media events to the app (Metro log).
+  ['log', 'warn', 'error'].forEach(function (k) {
+    var orig = console[k];
+    console[k] = function () { log.apply(null, ['console.' + k].concat([].slice.call(arguments))); try { orig.apply(console, arguments); } catch (e) {} };
+  });
+  window.addEventListener('error', function (e) { log('window.error', e.message, e.filename, e.lineno); }, true);
+  window.addEventListener('unhandledrejection', function (e) { log('unhandledrejection', e.reason); });
+  log('eme', 'WebKitMediaKeys=' + (typeof window.WebKitMediaKeys), 'MediaKeys=' + (typeof window.MediaKeys),
+      'rMKSA=' + (typeof navigator.requestMediaKeySystemAccess), 'MSE=' + (typeof window.MediaSource), 'MMS=' + (typeof window.ManagedMediaSource));
   function isMedia(t) { return t && (t.tagName === 'VIDEO' || t.tagName === 'AUDIO'); }
   ['ended', 'play', 'pause'].forEach(function (ev) {
     document.addEventListener(ev, function (e) { if (isMedia(e.target)) post(ev); }, true);
   });
+  ['play', 'playing', 'pause', 'waiting', 'stalled', 'loadstart', 'loadedmetadata', 'canplay', 'encrypted', 'webkitneedkey', 'error', 'abort', 'emptied'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!isMedia(e.target)) return;
+      var m = e.target, err = m.error ? (' code=' + m.error.code + ' ' + (m.error.message || '')) : '';
+      log('media.' + ev, 'src=' + String(m.currentSrc || m.src).slice(0, 120), 'rs=' + m.readyState, 'ns=' + m.networkState + err);
+    }, true);
+  });
+  var _fetch = window.fetch;
+  if (_fetch) window.fetch = function (u, o) {
+    return _fetch.apply(this, arguments).then(function (r) { if (!r.ok) log('fetch', r.status, String(u).slice(0, 150)); return r; },
+      function (err) { log('fetch.fail', String(u).slice(0, 150), err); throw err; });
+  };
+  var XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; return XO.apply(this, arguments); };
+  XMLHttpRequest.prototype.send = function () {
+    var x = this;
+    x.addEventListener('loadend', function () { if (x.status >= 400 || x.status === 0) log('xhr', x.status, String(x.__u).slice(0, 150)); });
+    return XS.apply(this, arguments);
+  };
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
     if (a) { e.preventDefault(); e.stopPropagation(); }
@@ -61,6 +98,7 @@ export function Player({ collection, item, onBack, onPrev, onNext, onEnded }: Pr
     try {
       const msg = JSON.parse(e.nativeEvent.data);
       if (msg.type === 'ended') endedRef.current();
+      if (__DEV__ && (msg.type === 'log' || msg.type === 'play' || msg.type === 'pause')) console.log('[web]', msg.type, msg.msg ?? '');
     } catch {}
   };
 
@@ -88,6 +126,9 @@ export function Player({ collection, item, onBack, onPrev, onNext, onEnded }: Pr
             onShouldStartLoadWithRequest={onShouldStart}
             onOpenWindow={() => {}}
             setSupportMultipleWindows={false}
+            // The embedded players pick HLS + FairPlay only when they detect Safari;
+            // WKWebView's default UA lacks the "Version/… Safari/…" tokens.
+            applicationNameForUserAgent="Version/18.0 Mobile/15E148 Safari/604.1"
             allowsInlineMediaPlayback
             mediaPlaybackRequiresUserAction={false}
             allowsAirPlayForMediaPlayback={false}
