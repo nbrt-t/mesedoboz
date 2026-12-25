@@ -30,6 +30,12 @@
     },
     "plugins": [
       "expo-image"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ddeea46d-b26f-43bb-a6a8-eef8932197cc"
+      }
+    },
+    "owner": "norbert.takacs"
   }
 }
