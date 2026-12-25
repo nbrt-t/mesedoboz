@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "rumini",
+      "title": "Rumini",
+      "subtitle": "Berg Judit – rádiójáték",
+      "color": "#2E86DE",
+      "cover": "https://nemzetiarchivum.hu/images/m3/RADIO-979107",
+      "items": [
+        { "id": "rumini-01", "title": "1. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-cFJsZC85eWtXbThUQ2wvNVcrNHRsdz09" },
+        { "id": "rumini-02", "title": "2. rész", "duration": "24 perc", "type": "nava-radio", "naId": "RADIO-R2FyMmNhMmRUeDhsdGt2ZTNnMlZ5UT09" },
+        { "id": "rumini-03", "title": "3. rész", "duration": "24 perc", "type": "nava-radio", "naId": "RADIO-VDhqWFpxTks2a3pEUjMwL1BJUkJJdz09" },
+        { "id": "rumini-04", "title": "4. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-bE9ReXo3a1AzU3p4YmkwWVNmYk40QT09" },
+        { "id": "rumini-05", "title": "5. rész", "duration": "24 perc", "type": "nava-radio", "naId": "RADIO-dmtpSEg2OXBZbjZyV2c4YlZDQ3hsdz09" },
+        { "id": "rumini-06", "title": "6. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-QUJEeE1ZdjNtaTRsMnhSZk5TZFRydz09" },
+        { "id": "rumini-07", "title": "7. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-N2w5UEFnL24veDIxVUJMRUtndmZMdz09" },
+        { "id": "rumini-08", "title": "8. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-VDZLYXJvVk5rNlRDZzYyalIvcHBlUT09" },
+        { "id": "rumini-09", "title": "9. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-K1FWdTdDV2xDZEF5TFAwL1NZaTdyUT09" },
+        { "id": "rumini-10", "title": "10. rész", "duration": "25 perc", "type": "nava-radio", "naId": "RADIO-TGtvVVpwekVzWXNXSFR2TVNSZlhrZz09" }
+      ]
+    }
+  ]
+}
