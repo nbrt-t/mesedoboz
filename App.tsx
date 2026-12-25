@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Image } from 'expo-image';
+import { useNetworkState } from 'expo-network';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Catalog, Collection, bundledCatalog, fetchRemoteCatalog, loadCachedCatalog } from './src/catalog';
 import { Progress, loadProgress, saveProgress } from './src/progress';
@@ -16,6 +17,9 @@ export default function App() {
   const [catalog, setCatalog] = useState<Catalog>(bundledCatalog);
   const [progress, setProgress] = useState<Progress>({ last: {}, done: {} });
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const net = useNetworkState();
+  // Only "definitely offline" counts; unknown (undefined) is treated as online.
+  const offline = net.isConnected === false || net.isInternetReachable === false;
   const [refreshing, setRefreshing] = useState(false);
 
   const refresh = useCallback(async () => {
@@ -28,12 +32,16 @@ export default function App() {
 
   useEffect(() => {
     loadProgress().then(setProgress);
-    // Cached first, then the network: the slower remote result must always win.
+    // Show the cached copy if it is newer than the bundled one; the network refresh
+    // (effect below) only ever replaces it with an equal or newer version.
     loadCachedCatalog().then((cached) => {
-      setCatalog(cached);
-      refresh();
+      setCatalog((cur) => ((cached.version ?? 0) > (cur.version ?? 0) ? cached : cur));
     });
   }, [refresh]);
+
+  useEffect(() => {
+    if (!offline) refresh();
+  }, [offline, refresh]);
 
   const updateProgress = (fn: (p: Progress) => Progress) =>
     setProgress((p) => {
@@ -74,6 +82,7 @@ export default function App() {
           updateProgress((p) => ({ ...p, done: { ...p.done, [item.id]: true } }));
           if (hasNext) openItem(col, screen.index + 1);
         }}
+        offline={offline}
       />
     );
   } else if (screen.name === 'collection' && col) {
@@ -89,6 +98,7 @@ export default function App() {
             {col.title}
           </Text>
         </View>
+        {offline ? <OfflineBanner /> : null}
         <FlatList
           key={`items-${col.id}`}
           data={col.items}
@@ -117,6 +127,7 @@ export default function App() {
     body = (
       <View key="home" style={[styles.flex, styles.home]}>
         <Text style={styles.appTitle}>Mesedoboz</Text>
+        {offline ? <OfflineBanner /> : null}
         <FlatList
           key="collections"
           data={catalog.collections}
@@ -162,7 +173,17 @@ export default function App() {
   );
 }
 
+function OfflineBanner() {
+  return (
+    <View style={styles.banner}>
+      <Text style={styles.bannerText}>📡  Most nincs internet – a mesékhez net kell</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  banner: { marginHorizontal: 16, marginTop: 8, padding: 12, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.35)' },
+  bannerText: { color: '#fff', fontSize: 16, fontWeight: '700', textAlign: 'center' },
   flex: { flex: 1 },
   safe: { backgroundColor: '#1E1B4B' },
   home: { backgroundColor: '#1E1B4B' },

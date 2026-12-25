@@ -106,6 +106,11 @@ export function playTarget(item: Item): PlayTarget | null {
   return null;
 }
 
+/** Every current item type streams from the web; future local/downloaded audio won't. */
+export function needsNetwork(item: Item): boolean {
+  return item.type === 'nava-radio' || item.type === 'youtube' || item.type === 'embed';
+}
+
 export function hostAllowed(url: string, allowedHosts: string[]): boolean {
   if (url.startsWith('about:') || url.startsWith('data:') || url.startsWith('blob:')) return true;
   try {

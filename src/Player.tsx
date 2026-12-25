@@ -1,9 +1,9 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
-import { Collection, Item, hostAllowed, playTarget } from './catalog';
+import { Collection, Item, hostAllowed, needsNetwork, playTarget } from './catalog';
 
 // Runs inside the embedded page (top frame). Reports media events to the app
 // and neutralises every link / popup so the child cannot browse away.
@@ -41,6 +41,29 @@ const INJECT = `
       log('media.' + ev, 'src=' + String(m.currentSrc || m.src).slice(0, 120), 'rs=' + m.readyState, 'ns=' + m.networkState + err);
     }, true);
   });
+  // Autoplay: start once as soon as the stream is playable. After the first
+  // 'playing' (or a user pause) we never force playback again.
+  var started = false;
+  function kick(m) {
+    if (started || !m || !m.paused) return;
+    var p = m.play();
+    if (p && p.catch) p.catch(function (err) { log('autoplay.fail', err && err.name, err && err.message); });
+  }
+  document.addEventListener('playing', function (e) { if (isMedia(e.target)) started = true; }, true);
+  document.addEventListener('pause', function (e) { if (isMedia(e.target) && e.target.currentTime > 0) started = true; }, true);
+  ['loadedmetadata', 'canplay'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (isMedia(e.target)) kick(e.target); }, true);
+  });
+  // Fallback: the player may wait for a click before it even loads the source.
+  var tries = 0, iv = setInterval(function () {
+    if (started || ++tries > 40) return clearInterval(iv);
+    var m = document.querySelector('video, audio');
+    if (m && m.readyState >= 2) return kick(m);
+    if (tries === 6) {
+      var b = document.querySelector('.vjs-big-play-button, .vjs-play-control, [aria-label="Play"], [title="Play"]');
+      if (b) { log('autoplay.click', b.className); b.click(); }
+    }
+  }, 500);
   var _fetch = window.fetch;
   if (_fetch) window.fetch = function (u, o) {
     return _fetch.apply(this, arguments).then(function (r) { if (!r.ok) log('fetch', r.status, String(u).slice(0, 150)); return r; },
@@ -76,14 +99,25 @@ type Props = {
   onPrev?: () => void;
   onNext?: () => void;
   onEnded: () => void;
+  offline: boolean;
 };
 
-export function Player({ collection, item, onBack, onPrev, onNext, onEnded }: Props) {
+export function Player({ collection, item, onBack, onPrev, onNext, onEnded, offline }: Props) {
   const target = useMemo(() => playTarget(item), [item]);
   const color = collection.color ?? '#6C5CE7';
   const isVideo = item.type === 'youtube';
   const endedRef = useRef(onEnded);
   endedRef.current = onEnded;
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const needsNet = needsNetwork(item);
+
+  // New item, or the connection came back: try loading again.
+  useEffect(() => setLoadError(false), [item.id, offline]);
+  const retry = () => {
+    setLoadError(false);
+    setAttempt((a) => a + 1);
+  };
 
   const onShouldStart = (req: ShouldStartLoadRequest) => {
     if (!target) return false;
@@ -118,9 +152,21 @@ export function Player({ collection, item, onBack, onPrev, onNext, onEnded }: Pr
       <Text style={styles.title}>{item.title}</Text>
 
       <View style={[styles.webWrap, isVideo ? styles.webVideo : styles.webAudio]}>
-        {target ? (
+        {needsNet && offline ? (
+          <Notice
+            emoji="📡"
+            title="Most nincs internet"
+            text="Ezt a mesét csak internettel lehet hallgatni. Kapcsold be a Wi-Fit, és magától elindul!"
+          />
+        ) : loadError ? (
+          <Notice emoji="😕" title="Nem sikerült betölteni" text="Lehet, hogy gyenge a net." onRetry={retry} />
+        ) : target ? (
           <WebView
-            key={item.id}
+            key={`${item.id}-${attempt}-${offline ? 0 : 1}`}
+            onError={() => setLoadError(true)}
+            onHttpError={(e) => {
+              if (e.nativeEvent.statusCode >= 500) setLoadError(true);
+            }}
             source={{ uri: target.url }}
             originWhitelist={['https://*', 'about:*']}
             onShouldStartLoadWithRequest={onShouldStart}
@@ -154,6 +200,17 @@ export function Player({ collection, item, onBack, onPrev, onNext, onEnded }: Pr
   );
 }
 
+function Notice({ emoji, title, text, onRetry }: { emoji: string; title: string; text: string; onRetry?: () => void }) {
+  return (
+    <View style={styles.notice}>
+      <Text style={styles.noticeEmoji}>{emoji}</Text>
+      <Text style={styles.noticeTitle}>{title}</Text>
+      <Text style={styles.noticeText}>{text}</Text>
+      {onRetry ? <BigButton label="Újra" onPress={onRetry} /> : null}
+    </View>
+  );
+}
+
 function BigButton({ label, onPress, disabled }: { label: string; onPress?: () => void; disabled?: boolean }) {
   return (
     <Pressable
@@ -176,6 +233,10 @@ const styles = StyleSheet.create({
   webAudio: { height: 190 },
   webVideo: { width: '100%', aspectRatio: 16 / 9 },
   web: { flex: 1, backgroundColor: '#000' },
+  notice: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 14, gap: 6, backgroundColor: '#2D2A5A' },
+  noticeEmoji: { fontSize: 40 },
+  noticeTitle: { color: '#fff', fontSize: 22, fontWeight: '900', textAlign: 'center' },
+  noticeText: { color: 'rgba(255,255,255,0.85)', fontSize: 16, textAlign: 'center' },
   err: { color: '#fff', padding: 20, fontSize: 18 },
   navRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 'auto' },
   btn: {
