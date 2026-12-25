@@ -21,7 +21,8 @@ export default function App() {
   const refresh = useCallback(async () => {
     setRefreshing(true);
     const remote = await fetchRemoteCatalog();
-    if (remote) setCatalog(remote);
+    // GitHub's CDN may serve an older copy for a few minutes; never go backwards.
+    if (remote) setCatalog((cur) => ((remote.version ?? 0) >= (cur.version ?? 0) ? remote : cur));
     setRefreshing(false);
   }, []);
 
