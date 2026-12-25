@@ -49,7 +49,8 @@ export async function loadCachedCatalog(): Promise<Catalog> {
     const raw = await AsyncStorage.getItem(CACHE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (isCatalog(parsed)) return parsed;
+      // Never let an older cached copy shadow a newer catalog shipped in the app.
+      if (isCatalog(parsed) && (parsed.version ?? 0) >= (bundledCatalog.version ?? 0)) return parsed;
     }
   } catch {}
   return bundledCatalog;
@@ -62,12 +63,17 @@ export async function fetchRemoteCatalog(): Promise<Catalog | null> {
     const t = setTimeout(() => ctrl.abort(), 8000);
     const res = await fetch(`${CATALOG_URL}?t=${Date.now()}`, { signal: ctrl.signal });
     clearTimeout(t);
-    if (!res.ok) return null;
+    if (!res.ok) {
+      if (__DEV__) console.log('[catalog] remote HTTP', res.status);
+      return null;
+    }
     const json = await res.json();
     if (!isCatalog(json)) return null;
+    if (__DEV__) console.log('[catalog] remote ok, collections:', json.collections.length, 'version:', json.version);
     await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(json));
     return json;
-  } catch {
+  } catch (e) {
+    if (__DEV__) console.log('[catalog] remote failed', String(e));
     return null;
   }
 }
