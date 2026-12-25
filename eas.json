@@ -1,0 +1,15 @@
+{
+  "cli": {
+    "version": ">= 28.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "family": {
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "default"
+      },
+      "autoIncrement": true
+    }
+  }
+}

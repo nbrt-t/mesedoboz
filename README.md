@@ -47,43 +47,46 @@ Első tartalom: **Rumini** (Berg Judit) 10 része a [Nemzeti Archívumból](http
 }
 ```
 
-## Build (Mac nélkül)
+## Build és telepítés (Apple Developer Program + Expo EAS, Mac nélkül)
 
-A [GitHub Actions workflow](.github/workflows/ios.yml) macOS runneren `expo prebuild` + `xcodebuild`
-segítségével **aláírás nélküli** `Mesedoboz.ipa`-t készít. Az aláírást a SideStore végzi a saját,
-ingyenes Apple ID-ddel.
+Az app **Ad Hoc** aláírással, az [Expo EAS](https://docs.expo.dev/build/internal-distribution/) felhős
+buildjével készül. Nem kerül az App Store-ba; csak a regisztrált családi telefonokon fut, és **1 évig** érvényes.
 
-- `main`-re push → build, az IPA az Actions futás artifactjai között.
-- `vX.Y.Z` tag push → GitHub Release `Mesedoboz.ipa` + `source.json` fájlokkal.
+Egyszeri beállítás (a gépen, ahol a projekt van):
 
 ```sh
-git tag v1.0.1 && git push origin v1.0.1
+npm install
+npx eas-cli login            # vagy EXPO_TOKEN környezeti változó
+npx eas-cli init             # Expo projekt létrehozása / összekötése
 ```
 
-Helyi fejlesztés: `npm install`, `npx tsc --noEmit`; iOS-re futtatni csak Macen lehet (`npx expo run:ios`).
+Telefon hozzáadása (telefononként egyszer):
 
-## Telepítés a telefonokra (SideStore, ingyenes Apple ID)
+```sh
+npx eas-cli device:create    # ad egy linket / QR-kódot
+```
 
-1. Telepítsd a **SideStore**-t minden telefonra a hivatalos útmutató szerint
-   (https://docs.sidestore.io/docs/installation/prerequisites): App Store-ból **LocalDevVPN**, a gépen
-   **iloader** (Windows: + iTunes, Linux: + `usbmuxd`), USB-kábel, Wi-Fi. A pairing file-t az iloader
-   teszi fel. Az aláíró Apple ID-nek nem kell egyeznie a telefonon bejelentkezett fiókkal, így a gyerekek
-   telefonjára is a szülő Apple ID-jével telepíthető.
-2. SideStore → **Sources** → `+` →
-   `https://github.com/nbrt-t/mesedoboz/releases/latest/download/source.json`
-   (vagy SideStore → My Apps → `+` → a Release-ből letöltött `Mesedoboz.ipa`).
-3. Telepítsd a Mesedobozt. A SideStore a bundle ID-t a saját team ID-ddel egészíti ki, ez rendben van.
+A linket a telefonon Safariban kell megnyitni → profil letöltése → Beállítások → *Profil letöltve* →
+Telepítés. Új tagságnál az Apple 24–72 óráig is feldolgozhatja az új eszközt.
 
-**Korlátok ingyenes fióknál:** egyszerre legfeljebb 3 sideloadolt app aktív (a SideStore maga is
-egynek számít), hetente legfeljebb 10 App ID, és az aláírás **7 napig** érvényes.
+Build (az új eszközök bekerülnek a profilba):
 
-### Automatikus 7 napos megújítás
+```sh
+npx eas-cli build -p ios --profile family --non-interactive --refresh-ad-hoc-provisioning-profile
+```
 
-- A SideStore magától is frissít a háttérben, ha a LocalDevVPN be van kapcsolva és van Wi-Fi.
-- Ajánlott **Shortcuts automatizálás** (Parancsok → Automatizálás → pl. „Naponta 3:00” vagy
-  „Töltőre kerül”), „Futtatás azonnal”, kérdezés nélkül: *VPN bekapcsolása → SideStore „Refresh All”
-  → (opcionálisan) VPN kikapcsolása*.
-- Ha egyszer mégis lejárna: az app nem indul, de semmi nem vész el, a SideStore-ban egy Refresh megoldja.
+App Store Connect *Team* API-kulcs kell hozzá (`EXPO_ASC_API_KEY_PATH`, `EXPO_ASC_KEY_ID`,
+`EXPO_ASC_ISSUER_ID`, `EXPO_APPLE_TEAM_ID`, `EXPO_APPLE_TEAM_TYPE=INDIVIDUAL`). Kulcsot és tokent
+soha ne commitolj.
+
+A build végén kapott linket a telefonon megnyitva telepíthető az app. Első indítás előtt:
+Beállítások → Adatvédelem és biztonság → **Fejlesztői mód** be (Ad Hoc appokhoz kell).
+
+- Új tartalomhoz **nem kell build**: elég a `catalog.json`.
+- Új telefonhoz: `device:create`, majd új build.
+- Évente egyszer (a profil lejárta előtt) új build + újratelepítés.
+
+Helyi fejlesztés: `npx tsc --noEmit`; iOS-re futtatni csak Macen lehet (`npx expo run:ios`).
 
 ## Képernyőidő / Állásidő kivétel
 
@@ -94,5 +97,4 @@ Figyelem:
 - Ha a **Tartalom és adatvédelem → Webes tartalom** „Csak engedélyezett weboldalak” módban van,
   az a WebView-t is érinti. Ilyenkor engedélyezd: `nemzetiarchivum.hu`, `nava.hu`, `keyos.com`
   (videókhoz: `youtube-nocookie.com`, `youtube.com`, `googlevideo.com`, `ytimg.com`).
-- A SideStore minden megújításkor ugyanazt a bundle ID-t használja, így a kivétel megmarad.
-  Új Apple ID-re váltás vagy törlés + újratelepítés után viszont újra fel kell venni.
+- Frissítéskor (új build telepítése) a kivétel megmarad; törlés + újratelepítés után újra fel kell venni.

@@ -9,7 +9,6 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "hu.nbrt.mesedoboz",
-      "buildNumber": "1",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
