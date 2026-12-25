@@ -26,9 +26,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    loadCachedCatalog().then(setCatalog);
     loadProgress().then(setProgress);
-    refresh();
+    // Cached first, then the network: the slower remote result must always win.
+    loadCachedCatalog().then((cached) => {
+      setCatalog(cached);
+      refresh();
+    });
   }, [refresh]);
 
   const updateProgress = (fn: (p: Progress) => Progress) =>
